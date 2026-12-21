@@ -1,0 +1,94 @@
+
+@media only screen and (max-width: 640px){
+  body{
+    background-color: white;}
+  }
+
+@media only screen and (min-width: 641px) and (max-width: 1007px){
+  body{
+    background-color: white;}
+}
+
+@media screen and (min-width: 1008px){
+  body{
+    background-color: white;}
+}
+
+
+body{
+    background-color: green;
+    margin-left: 20px !important;  
+    margin-right: 20px;
+}
+
+#p1 {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* Left column */
+#p2 {
+    flex: 1;
+    padding-right: 20px;
+    border-right: 3px solid #ccc;   /* softer, cleaner line */
+}
+
+/* Right column */
+#rightCol {
+    flex: 1;
+    padding-left: 20px;
+    min-width: 0;                   /* CRITICAL */
+    display: flex;
+    flex-direction: column;
+}
+
+textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+.row {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#player, #player2{
+    margin-top: 30px;
+}
+
+
+#p3{
+    margin-bottom: 0.1rem;
+}
+
+#p6{
+    font-size: 20rem;
+    color: red;
+}
+
+
+#englishPlayer_cascaded, #yorubaPlayer_cascaded{
+    width: 25rem;
+}
+
+#englishPlayer_direct, #yorubaPlayer_direct{
+    width: 25rem;
+}
+
+#intro {
+    text-align: justify;
+    margin: 1rem auto;
+    line-height: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+li {
+    margin-left: 5px;
+}

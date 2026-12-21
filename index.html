@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Translation</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!--<link rel="stylesheet" href="../static/css/style.css">-->
+</head>
+
+<body>
+
+    <!-- Introductory page-->
+    <div class="container">
+        <marquee loop = "infinity" style="color: red; font-size: 60px; font-weight: bold;">
+            You are welcome to Speech Translation web application</h2>
+        </marquee>
+    </div>
+    <div id="intro">This web page was developed for Speech-to-Speech Translation (S2ST) purposes from English to Yoruba.
+        The page has 2 modes: The cascaded and direct mode (S2ST)
+        The cascaded mode was developed using Whisper small model, facebook/nllb-200-distilled, and 
+        facebook/mms-tts-yor for ASR, MT and TTS respectively.
+        The Direct S2ST mode uses a direct S2ST model, which is an integration of a Unit-to-Unit (U2UT)
+        and a finetuned HiFi-GAN vocoder.
+    </div>
+
+    <!-- The beginning of main div-->
+    <div id="p1">
+
+        <!-- The beginning of first sub div-->
+        <div id="p2">
+            <h2 style="text-align: justify;">On this side of the page, kindly make selection of the mode you prefer to use. <br>
+                Both the English source and Yoruba target audios can also be played to listen to.
+            </h2>
+            <div class="row">
+                <h2>Cacaded Mode:</h2>
+                <input type="file" style="font-size: 1rem; border-radius: 0.5rem; padding: 0.4rem;" id="audioInput" accept="audio/*">
+                <button id="uploadBtn" style="font-size: 1rem; height: 2rem; border-radius: 0.5rem;">Translate</button>
+                <p id="status"></p>
+                <h3>English Audio (Source)</h3>
+                <audio id="englishPlayer_cascaded" controls></audio>
+                <h3>Yoruba Audio (Target)</h3>
+                <audio id="yorubaPlayer_cascaded" controls></audio>
+            </div>
+
+            <div class="row">
+                <h2>Direct Mode:</h2>
+                <input type="file" style="font-size: 1rem; border-radius: 0.5rem; padding: 0.4rem;" id="audioInput2" accept="audio/*">
+                <button id="uploadBtn2" style="font-size: 1rem; height: 2rem; border-radius: 0.5rem;">Translate</button>
+                <p id="status2"></p>
+                <h3>English Audio (Source)</h3>
+                <audio id="englishPlayer_direct" controls></audio>
+                <h3>Yoruba Audio (Target)</h3>
+                <audio id="yorubaPlayer_direct" controls></audio>
+            </div>
+        </div>
+        
+        <!-- The end of first sub div-->
+
+        <!-- The beginning of second sub div-->
+        <div id="rightCol">
+            <h2 style="text-align: justify;">Found on this side are the Automatic Speech Recognition (ASR) and Machine Translation (MT)
+                output texts.
+            </h2>
+            <div id="p3">
+                <h3>Cascaded Mode: ASR Output</h3>
+                <textarea id="asrText" placeholder="ASR English text..." rows="6" cols="60"></textarea>
+                <h3>Cascaded Mode: MT Output</h3>
+                <textarea id="mtText" placeholder="Translated Yoruba text..." rows="6" cols="60"></textarea>
+            </div>
+            <div id="p4">
+                <h3>Direct Mode: ASR Output</h3>
+                <textarea id="asrText2" placeholder="ASR English text..." rows="6" cols="60"></textarea>
+                <h3>Direct Mode: MT Output</h3>
+                <textarea id="mtText2" placeholder="Translated Yoruba text..." rows="6" cols="60"></textarea>
+            </div>
+        </div>
+        <!-- The end of second sub div-->
+
+
+    </div>
+    <!-- The end of the main div-->
+    <script src="/static/js/app.js?v=2"></script>
+    <!--<script src="../static/js/app.js"></script>-->
+</body>
+</html>
