@@ -22,7 +22,7 @@ window.onload = () => {
 
         status.textContent = "Processing...";
 
-        const response = await fetch("/s2st", {
+        const response = await fetch("https://your-backend.up.railway.app/s2st", {
             method: "POST",
             body: formData
         });
@@ -63,7 +63,7 @@ window.onload = () => {
 
         status.textContent = "Processing...";
 
-        const response = await fetch("/s2st", {
+        const response = await fetch("https://your-backend.up.railway.app/s2st", {
             method: "POST",
             body: formData
         });
