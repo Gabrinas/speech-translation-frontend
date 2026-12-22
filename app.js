@@ -1,5 +1,8 @@
 console.log("TOP OF JS FILE REACHED");
 
+// 🔗 Replace this with your REAL Railway backend URL
+const API_URL = "https://<your-backend>.up.railway.app";
+
 window.onload = () => {
 
     console.log("JS LOADED SUCCESSFULLY");
@@ -22,26 +25,36 @@ window.onload = () => {
 
         status.textContent = "Processing...";
 
-        const response = await fetch("https://your-backend.up.railway.app/s2st", {
-            method: "POST",
-            body: formData
-        });
+        try {
+            const response = await fetch(`${API_URL}/s2st`, {
+                method: "POST",
+                body: formData
+            });
 
-        const data = await response.json();
-        console.log("DATA RECEIVED:", data);
+            if (!response.ok) {
+                throw new Error(`Backend error: ${response.status}`);
+            }
 
-        status.textContent = "Done!";
+            const data = await response.json();
+            console.log("DATA RECEIVED:", data);
 
-        // Cascaded audio players
-        document.getElementById("yorubaPlayer_cascaded").src = data.download_url;
-        document.getElementById("yorubaPlayer_cascaded").load();
+            status.textContent = "Done!";
 
-        document.getElementById("englishPlayer_cascaded").src = data.english_audio_url;
-        document.getElementById("englishPlayer_cascaded").load();
+            // Cascaded audio players
+            document.getElementById("yorubaPlayer_cascaded").src = data.download_url;
+            document.getElementById("yorubaPlayer_cascaded").load();
 
-        // Cascaded text
-        document.getElementById("asrText").value = data.asr_text || "";
-        document.getElementById("mtText").value = data.mt_text || "";
+            document.getElementById("englishPlayer_cascaded").src = data.english_audio_url;
+            document.getElementById("englishPlayer_cascaded").load();
+
+            // Cascaded text
+            document.getElementById("asrText").value = data.asr_text || "";
+            document.getElementById("mtText").value = data.mt_text || "";
+
+        } catch (err) {
+            console.error(err);
+            status.textContent = "Error: " + err.message;
+        }
     };
 
 
@@ -63,25 +76,35 @@ window.onload = () => {
 
         status.textContent = "Processing...";
 
-        const response = await fetch("https://your-backend.up.railway.app/s2st", {
-            method: "POST",
-            body: formData
-        });
+        try {
+            const response = await fetch(`${API_URL}/s2st`, {
+                method: "POST",
+                body: formData
+            });
 
-        const data = await response.json();
-        console.log("DATA RECEIVED:", data);
+            if (!response.ok) {
+                throw new Error(`Backend error: ${response.status}`);
+            }
 
-        status.textContent = "Done!";
+            const data = await response.json();
+            console.log("DATA RECEIVED:", data);
 
-        // Direct audio players
-        document.getElementById("yorubaPlayer_direct").src = data.download_url;
-        document.getElementById("yorubaPlayer_direct").load();
+            status.textContent = "Done!";
 
-        document.getElementById("englishPlayer_direct").src = data.english_audio_url;
-        document.getElementById("englishPlayer_direct").load();
+            // Direct audio players
+            document.getElementById("yorubaPlayer_direct").src = data.download_url;
+            document.getElementById("yorubaPlayer_direct").load();
 
-        // Direct text
-        document.getElementById("asrText2").value = data.asr_text || "";
-        document.getElementById("mtText2").value = data.mt_text || "";
+            document.getElementById("englishPlayer_direct").src = data.english_audio_url;
+            document.getElementById("englishPlayer_direct").load();
+
+            // Direct text
+            document.getElementById("asrText2").value = data.asr_text || "";
+            document.getElementById("mtText2").value = data.mt_text || "";
+
+        } catch (err) {
+            console.error(err);
+            status.textContent = "Error: " + err.message;
+        }
     };
 };
