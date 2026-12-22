@@ -1,7 +1,7 @@
 console.log("TOP OF JS FILE REACHED");
 
 // 🔗 Replace this with your REAL Railway backend URL
-const API_URL = "https://<your-backend>.up.railway.app";
+const API_URL = "https://speech-translation-backend-production-5d7076f9.up.railway.app";
 
 window.onload = () => {
 
